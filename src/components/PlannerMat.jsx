@@ -1,7 +1,8 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { plan } from '../sims/bug2';
 import { reducedMotion, svgPoint, useFrameLoop } from '../hooks';
-import { Ball, Robot } from './Parts';
+import ball from '../assets/parts/ball.webp';
+import rosbot from '../assets/parts/chassis-acrylic.webp';
 
 const LAYOUTS = [
   { goal: [5, 18], rects: [[3, 4, 6, 3], [4, 13, 5, 2], [7, 15, 2, 2]] },
@@ -9,6 +10,7 @@ const LAYOUTS = [
   { goal: [3, 17], rects: [[4, 4, 4, 4], [1, 11, 5, 2], [8, 12, 3, 5]] },
 ];
 const ROWS = 14, COLS = 20, C = 40, START = [6, 1], SPEED = 5.5; // cells per second
+const dots = Array.from({ length: (ROWS - 1) * (COLS - 1) }, (_, i) => `M${((i % (COLS - 1)) + 1) * C} ${(Math.floor(i / (COLS - 1)) + 1) * C}h0`).join('');
 const centre = ([r, c]) => [c * C + C / 2, r * C + C / 2];
 
 function build({ rects }) {
@@ -45,7 +47,7 @@ export default function PlannerMat() {
       const diff = ((want - run.current.angle + 540) % 360) - 180;
       run.current.angle += diff * 0.22;
     }
-    robot.current.setAttribute('transform', `translate(${x} ${y}) rotate(${run.current.angle})`);
+    robot.current.setAttribute('transform', `translate(${x} ${y}) rotate(${run.current.angle + 90})`);
     trail.current.setAttribute('points', [...pts.slice(0, i + 1), [x, y]].map((p) => p.join()).join(' '));
   }
 
@@ -54,7 +56,7 @@ export default function PlannerMat() {
     // Park just short of the ball so it stays visible
     const end = Math.max(0, result.cells.length - 1 - (result.reached ? 0.95 : 0));
     if (now.plan !== result) {
-      Object.assign(now, { plan: result, s: reducedMotion() ? end : 0, angle: 0, done: false });
+      Object.assign(now, { plan: result, s: !now.shown && reducedMotion() ? end : 0, angle: 0, shown: true, done: false });
       setArrived(false);
     }
     if (now.done) return;
@@ -96,46 +98,35 @@ export default function PlannerMat() {
   const line = result.mline.map(centre);
 
   return (
-    <figure className="mat">
+    <div className="mat">
       <svg
         ref={svg}
-        viewBox={`-14 -14 ${COLS * C + 28} ${ROWS * C + 28}`}
+        viewBox={`0 0 ${COLS * C} ${ROWS * C}`}
         role="img"
         aria-label="A robot on a grid finding its way around blocks to an orange ball"
         onClick={toggle}
       >
-        <defs>
-          <pattern id="cells" width={C} height={C} patternUnits="userSpaceOnUse">
-            <path d={`M${C} 0H0V${C}`} fill="none" stroke="#6f93ec" strokeWidth="1" opacity=".55" />
-          </pattern>
-        </defs>
-        <rect x="-10" y="-10" width={COLS * C + 20} height={ROWS * C + 20} rx="12" fill="#2456d3" stroke="#a9c0f7" strokeWidth="2" />
-        <rect width={COLS * C} height={ROWS * C} fill="url(#cells)" />
-        <polyline points={line.map((p) => p.join()).join(' ')} fill="none" stroke="#cfdcff" strokeWidth="2.5" strokeDasharray="3 9" strokeLinecap="round" />
-        <polyline ref={trail} fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-        {grid.flatMap((row, r) => row.map((v, c) => v ? <rect key={`s${r}-${c}`} x={c * C + 7} y={r * C + 9} width={C} height={C} fill="#0b2263" opacity=".45" /> : null))}
-        {grid.flatMap((row, r) => row.map((v, c) => v ? (
-          <g key={`b${r}-${c}`}>
-            <rect x={c * C} y={r * C} width={C} height={C} fill="#e9eef9" stroke="#c3cfe8" />
-            {!(grid[r + 1] && grid[r + 1][c]) && <rect x={c * C} y={r * C + C - 7} width={C} height="7" fill="#b3c1e0" />}
-          </g>
-        ) : null))}
-        <Ball
-          x={gx} y={gy} r={17} className="ball"
-          onPointerDown={(e) => { drag.current = true; e.currentTarget.setPointerCapture(e.pointerId); }}
+        <rect width={COLS * C} height={ROWS * C} fill="#e2e3e5" />
+        <path d={dots} stroke="#a5a7ab" strokeWidth="3" strokeLinecap="round" />
+        <polyline points={line.map((p) => p.join()).join(' ')} fill="none" stroke="#8d8f94" strokeWidth="2" strokeDasharray="8 7" />
+        <polyline ref={trail} fill="none" stroke="#c9252b" strokeWidth="5" strokeLinejoin="round" />
+        {grid.flatMap((row, r) => row.map((v, c) => v ? <rect key={`${r}-${c}`} x={c * C + 1} y={r * C + 1} width={C - 2} height={C - 2} fill="#141414" /> : null))}
+        <image
+          href={ball} x={gx - 18} y={gy - 18} width="36" height="36" className="ball"
+          onPointerDown={(e) => { e.preventDefault(); drag.current = true; e.currentTarget.setPointerCapture(e.pointerId); }}
           onPointerMove={moveBall}
           onPointerUp={() => { drag.current = false; }}
           onPointerCancel={() => { drag.current = false; }}
         />
-        <Robot ref={robot} scale={1.2} pointerEvents="none" transform={`translate(${centre(START).join(' ')})`} />
+        <g ref={robot} pointerEvents="none" transform={`translate(${centre(START).join(' ')}) rotate(90)`}>
+          <image href={rosbot} x="-29" y="-25" width="58" height="48" preserveAspectRatio="none" />
+        </g>
       </svg>
-      <figcaption>
+      <div className="row">
+        <button type="button" onClick={() => { run.current.plan = null; }}>Run again</button>
+        <button type="button" onClick={() => load((layout + 1) % LAYOUTS.length)}>Next layout</button>
         <p role="status">{status}</p>
-        <div className="buttons">
-          <button type="button" onClick={() => { run.current.plan = null; }}>Run again</button>
-          <button type="button" onClick={() => load((layout + 1) % LAYOUTS.length)}>Next layout</button>
-        </div>
-      </figcaption>
-    </figure>
+      </div>
+    </div>
   );
 }

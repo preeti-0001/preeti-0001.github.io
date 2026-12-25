@@ -8,11 +8,13 @@ M.Tech student in Automation & Robotics at DIAT, Pune (2025 to 2027), with four 
 
 | Demo | Original project |
 |---|---|
+| LineBot following tape you draw | [Robotics-Workshop](https://github.com/preeti-0001/Robotics-Workshop) (`03_linebot.ino`) |
 | Bug2 path planner | [path-planning-algorithms](https://github.com/preeti-0001/path-planning-algorithms) |
 | Orange-ball robot control | [Robotics-Workshop](https://github.com/preeti-0001/Robotics-Workshop) |
 | Quadcopter cascaded PID | [PID-controller](https://github.com/preeti-0001/PID-controller) |
+| Stroop test | [Cognitive-Load-Estimation](https://github.com/preeti-0001/Cognitive-Load-Estimation-using-Red-Light-Pupilometry) |
 
-The planner and quadcopter are JavaScript ports of my Python. `src/sims/sims.test.js` checks them against output recorded from the original scripts.
+The planner and quadcopter are JavaScript ports of my Python. `src/sims/sims.test.js` checks them against output recorded from the original scripts. The LineBot demo is a port of its Arduino sketch, checked against motor values worked out by hand.
 
 ## Run it
 
@@ -24,7 +26,7 @@ npm run build    # production build in build/
 npm run deploy   # publish build/ to the gh-pages branch
 ```
 
-Projects, experience, skills and links are in `src/data.js`. The rest of the text is in `src/App.jsx`.
+Parts, projects, experience, skills and links are in `src/data.js`. The rest of the text is in `src/App.jsx`.
 
 On Windows, if `npm test` fails with "reading 'config'", open the folder with an uppercase drive letter (`C:\...`).
 

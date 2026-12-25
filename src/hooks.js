@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 export const reducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -23,16 +23,6 @@ export function useFrameLoop(ref, step) {
     io.observe(ref.current);
     return () => { io.disconnect(); cancelAnimationFrame(id); };
   }, [ref]);
-}
-
-export function useWidth(ref, initial) {
-  const [width, setWidth] = useState(initial);
-  useEffect(() => {
-    const ro = new ResizeObserver(([e]) => setWidth(Math.round(e.contentRect.width)));
-    ro.observe(ref.current);
-    return () => ro.disconnect();
-  }, [ref]);
-  return width;
 }
 
 // Pointer position in an SVG's own viewBox units.
