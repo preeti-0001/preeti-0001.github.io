@@ -64,21 +64,21 @@ export default function QuadSky() {
         ref={svg} viewBox={`0 0 ${W} ${H}`} tabIndex={0} role="application" onClick={click} onKeyDown={key}
         aria-label={`Sky. Click, or use arrow keys, to move the target. Now ${target.x.toFixed(0)} m across, ${target.z.toFixed(0)} m up.`}
       >
-        <rect width={W} height={H} fill="#cfe0ea" />
-        <rect y={GROUND} width={W} height={H - GROUND} fill="#8b8d85" />
+        <rect width={W} height={H} fill="#d3d9f1" />
+        <rect y={GROUND} width={W} height={H - GROUND} fill="#bebe46" />
         {[2, 4, 6, 8, 10, 12].map((z) => (
-          <g key={z}><path d={`M0 ${sy(z)}h14`} stroke="#45606e" /><text x="20" y={sy(z) + 5}>{z} m</text></g>
+          <g key={z}><path d={`M0 ${sy(z)}h14`} stroke="#55587a" /><text x="20" y={sy(z) + 5}>{z} m</text></g>
         ))}
-        <path d={trace} fill="none" stroke="#45606e" strokeWidth="2" strokeDasharray="2 6" strokeLinecap="round" />
-        <g transform={`translate(${sx(target.x)} ${sy(target.z)})`} fill="none" stroke="#c9252b" strokeWidth="3">
+        <path d={trace} fill="none" stroke="#55587a" strokeWidth="2" strokeDasharray="2 6" strokeLinecap="round" />
+        <g transform={`translate(${sx(target.x)} ${sy(target.z)})`} fill="none" stroke="#d5583c" strokeWidth="3">
           <circle r="17" /><path d="M-26 0h18M8 0h18M0 -26v18M0 8v18" />
         </g>
         <g ref={drone} transform={`translate(${sx(0)} ${sy(0)})`}>
-          <path d="M-38 -14L-8 -8H8L38 -14" fill="none" stroke="#141414" strokeWidth="5" />
-          <path d="M-12 -12h24l5 10h-34zM-14 -2l-6 12M14 -2l6 12M-26 10h12M14 10h12" fill="#141414" stroke="#141414" strokeWidth="3" />
-          <path d="M-38 -14v-9M38 -14v-9" stroke="#f7b916" strokeWidth="8" />
-          <ellipse className="prop" cx="-38" cy="-26" rx="26" ry="2.5" fill="#141414" opacity=".55" />
-          <ellipse className="prop" cx="38" cy="-26" rx="26" ry="2.5" fill="#141414" opacity=".55" />
+          <path d="M-38 -14L-8 -8H8L38 -14" fill="none" stroke="#1f2241" strokeWidth="5" />
+          <path d="M-12 -12h24l5 10h-34zM-14 -2l-6 12M14 -2l6 12M-26 10h12M14 10h12" fill="#1f2241" stroke="#1f2241" strokeWidth="3" />
+          <path d="M-38 -14v-9M38 -14v-9" stroke="#bebe46" strokeWidth="8" />
+          <ellipse className="prop" cx="-38" cy="-26" rx="26" ry="2.5" fill="#1f2241" opacity=".55" />
+          <ellipse className="prop" cx="38" cy="-26" rx="26" ry="2.5" fill="#1f2241" opacity=".55" />
         </g>
         <text x={W - 20} y="32" textAnchor="end" ref={clock}>0 s</text>
       </svg>

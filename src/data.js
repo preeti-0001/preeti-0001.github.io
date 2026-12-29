@@ -1,4 +1,4 @@
-// All page copy that changes over time lives here.
+// Links, parts and projects shared by every profile. What differs between profiles is in profiles.js.
 const gh = 'https://github.com/preeti-0001';
 
 export const links = {
@@ -10,6 +10,8 @@ export const links = {
   course: 'https://preeti-0001.github.io/Robotics-Workshop/',
   quad: `${gh}/PID-controller`,
   planner: `${gh}/path-planning-algorithms`,
+  dexa: 'https://preeti-0001.github.io/dexa/',
+  multiverse: 'https://preeti-0001.github.io/AI_Multiverse_Generator/',
   pupil: `https://preeti-0001.github.io/Cognitive-Load-Estimation-using-Red-Light-Pupilometry/`,
 };
 
@@ -44,39 +46,30 @@ export const credits = [
   { what: 'Battery holder', who: 'Retired electrician', licence: 'CC0', url: file('Comparison_of_18650_and_21700_battery_compartments_02.jpg'), terms: 'https://creativecommons.org/publicdomain/zero/1.0/' },
 ];
 
-export const moreWork = [
-  {
-    title: 'Control systems for robots',
-    text: 'Three notebooks: DC-motor joint control, the stable gain range of a self-balancing robot, and how a 150 ms camera delay destabilises a mobile robot.',
-    tools: 'Python, python-control',
-    link: `${gh}/Practical-Control-Systems-for-Robotic-Applications--Python-`,
-  },
-  {
-    title: 'Low-light vision preprocessing',
-    text: 'Adds sensor noise to dark ExDark images, then recovers edges with CLAHE, median filtering and Canny. Logs PSNR per image.',
-    tools: 'Python, OpenCV',
-    link: `${gh}/Robust-Vision-Preprocessing-Pipeline-for-Autonomous-Robots-in-Noisy-Environments`,
-  },
-  {
-    title: 'Classical image processing',
-    text: 'Blob separation, rice-grain extraction, histogram equalisation and morphological denoising, all without a neural network.',
-    tools: 'OpenCV, NumPy',
-    link: `${gh}/Image-Processing-Pipelines-using-OpenCV--Classical-Methods-`,
-  },
-  {
-    title: 'Dexa, a local AI assistant',
-    text: 'A task planner you can talk to. LLaMA 3 runs on your own machine through Ollama, with Coqui for speech.',
-    tools: 'FastAPI, React, MongoDB',
-    link: `${gh}/dexa`,
-  },
-];
+// Every project card, in default order. Each profile moves its own picks to the front.
+// `line` is the one-liner on the card; the longer text and demo are in details.jsx.
+export const projects = {
+  linebot: { title: 'LineBot', line: 'Arduino line follower', tag: 'Live demo', tools: 'Arduino UNO, C++, ESP-NOW, L298N, MPU-6050', links: [['Firmware', links.workshop]] },
+  rosbot: { title: 'ROSBot', line: 'ROS 2 robot you drive with a ball', tag: 'Live demo', tools: 'ESP32, micro-ROS, ROS 2, OpenCV', links: [['Source', links.workshop]] },
+  fingers: { title: 'Minimum Finger', line: 'How many fingers a grasp needs', tag: 'Live demo', tools: 'Research at DIAT. Genesis, PyTorch, CoACD, SciPy' },
+  quad: { title: 'Quadcopter control', line: 'Cascaded PID flight simulation', tag: 'Live demo', tools: 'Python, control theory', links: [['Equations and source', links.quad]] },
+  planner: { title: 'Bug2 path planner', line: 'Reaching a goal without a map', tag: 'Live demo', tools: 'Python, Pygame', links: [['Source', links.planner]] },
+  pupil: { title: 'Pupil tracker', line: 'Mental effort from a webcam', tag: 'Live demo', tools: 'OpenCV, MediaPipe, Pygame, JavaScript', links: [['Project website', links.pupil]] },
+  multiverse: { title: 'AI Multiverse', line: 'Invent a world, get an episode', tag: 'Video', tools: 'Python, Ollama, ComfyUI, MongoDB, FFmpeg', links: [['Project website', links.multiverse], ['Source', `${gh}/AI_Multiverse_Generator`]] },
+  dexa: { title: 'Dexa', line: 'One next thing, for adults with ADHD', tag: 'Live demo', tools: 'FastAPI, React, MongoDB, Capacitor, AWS Lambda', links: [['Project website', links.dexa], ['Source', `${gh}/dexa`]] },
+  dexcanvas: { title: 'DexCanvas loader', line: 'Streams a 958 GB dataset', tools: 'Python, PyArrow, Hugging Face, Genesis, Pytest' },
+  course: { title: 'Robot Quest', line: 'Free five-day robot course', tools: 'HTML, JavaScript, Arduino, ROS 2', links: [['Take the course', links.course]] },
+  control: { title: 'Control notebooks', line: 'Motors, balance and delay', tools: 'Python, python-control', links: [['Notebooks', `${gh}/Practical-Control-Systems-for-Robotic-Applications--Python-`]] },
+  lowlight: { title: 'Low-light vision', line: 'Finding edges in the dark', tools: 'Python, OpenCV', links: [['Source', `${gh}/Robust-Vision-Preprocessing-Pipeline-for-Autonomous-Robots-in-Noisy-Environments`]] },
+  classical: { title: 'Classical vision', line: 'Counting rice, no neural net', tools: 'OpenCV, NumPy', links: [['Source', `${gh}/Image-Processing-Pipelines-using-OpenCV--Classical-Methods-`]] },
+};
 
 export const experience = [
   {
     when: '2025 to 2027',
     what: 'M.Tech, Automation & Robotics',
     where: 'Defence Institute of Advanced Technology (DIAT), Pune',
-    text: 'Kinematics, control, computer vision and ROS 2, with lab work in Python and MATLAB.',
+    text: 'Kinematics, control, computer vision, ROS 2, dexterous manipulation and reinforcement learning, in Python and MATLAB.',
   },
   {
     when: 'Mar to Jul 2025',
@@ -102,12 +95,4 @@ export const experience = [
     where: 'R.D. Engineering College, Ghaziabad (AKTU)',
     text: 'Finished with 83.6%.',
   },
-];
-
-export const skills = [
-  ['Robot software', 'ROS 2, micro-ROS, rclpy, Gazebo'],
-  ['Embedded', 'ESP32, Arduino, C/C++, L298N motor drivers, MPU-6050, encoders, ultrasonic and IR sensors'],
-  ['Control and planning', 'PID and cascaded control, root locus, kinematics, Bug2, MATLAB'],
-  ['Perception and ML', 'OpenCV, MediaPipe, PyTorch, reinforcement learning'],
-  ['Software', 'Python, JavaScript, React, FastAPI, REST APIs, SQL, Docker, Git, Linux'],
 ];

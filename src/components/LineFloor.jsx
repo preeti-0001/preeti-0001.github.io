@@ -4,10 +4,10 @@ import { reducedMotion, useFrameLoop } from '../hooks';
 import linebot from '../assets/parts/chassis-metal.webp';
 
 // Default track, as fractions of the floor
-const WIDE = [[.74, .15], [.92, .17], [.94, .42], [.85, .6], [.94, .82], [.76, .9], [.62, .74], [.48, .88], [.4, .7], [.5, .5], [.65, .52], [.7, .34]];
-const TALL = [[.17, .53], [.38, .46], [.62, .52], [.84, .47], [.87, .62], [.68, .7], [.42, .64], [.18, .68]];
+const WIDE = [[0.606, 0.14], [0.88, 0.157], [0.91, 0.37], [0.773, 0.524], [0.91, 0.712], [0.637, 0.78], [0.424, 0.643], [0.211, 0.763], [0.09, 0.609], [0.242, 0.439], [0.47, 0.456], [0.546, 0.302]];
+const TALL = [[0.17, 0.282], [0.38, 0.16], [0.62, 0.265], [0.84, 0.177], [0.87, 0.44], [0.68, 0.58], [0.42, 0.475], [0.18, 0.545]];
 
-export default function LineFloor({ children }) {
+export default function LineFloor() {
   const wrap = useRef(null);
   const canvas = useRef(null);
   const readout = useRef(null);
@@ -63,8 +63,8 @@ export default function LineFloor({ children }) {
     const tape = tapeWidth(bot.size);
     const pts = draft || line;
     if (pts.length > 1) {
-      stroke(ctx, pts, tape, '#141414');
-      stroke(ctx, pts, tape * 0.72, '#1f1f1f');
+      stroke(ctx, pts, tape, '#1f2241');
+      stroke(ctx, pts, tape * 0.72, '#262a4e');
     }
     if (draft || !img.complete || !img.naturalWidth) return;
     const bw = bot.size, bh = (bw * img.naturalHeight) / img.naturalWidth;
@@ -138,7 +138,6 @@ export default function LineFloor({ children }) {
         ref={canvas} className={drawing ? 'drawing' : undefined} aria-label="LineBot following black tape on the floor" role="img"
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
       />
-      {children}
       <div className="floor-tools">
         <p className="ir"><span ref={readout}><i>L</i><i>C</i><i>R</i></span> line sensors</p>
         <button type="button" onClick={() => setRunning(!running)}>{running ? 'Pause' : 'Go'}</button>

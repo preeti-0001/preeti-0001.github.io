@@ -106,11 +106,11 @@ export default function PlannerMat() {
         aria-label="A robot on a grid finding its way around blocks to an orange ball"
         onClick={toggle}
       >
-        <rect width={COLS * C} height={ROWS * C} fill="#e2e3e5" />
+        <rect width={COLS * C} height={ROWS * C} fill="#f6dcd2" />
         <path d={dots} stroke="#a5a7ab" strokeWidth="3" strokeLinecap="round" />
         <polyline points={line.map((p) => p.join()).join(' ')} fill="none" stroke="#8d8f94" strokeWidth="2" strokeDasharray="8 7" />
-        <polyline ref={trail} fill="none" stroke="#c9252b" strokeWidth="5" strokeLinejoin="round" />
-        {grid.flatMap((row, r) => row.map((v, c) => v ? <rect key={`${r}-${c}`} x={c * C + 1} y={r * C + 1} width={C - 2} height={C - 2} fill="#141414" /> : null))}
+        <polyline ref={trail} fill="none" stroke="#d5583c" strokeWidth="5" strokeLinejoin="round" />
+        {grid.flatMap((row, r) => row.map((v, c) => v ? <rect key={`${r}-${c}`} x={c * C + 1} y={r * C + 1} width={C - 2} height={C - 2} fill="#1f2241" /> : null))}
         <image
           href={ball} x={gx - 18} y={gy - 18} width="36" height="36" className="ball"
           onPointerDown={(e) => { e.preventDefault(); drag.current = true; e.currentTarget.setPointerCapture(e.pointerId); }}
