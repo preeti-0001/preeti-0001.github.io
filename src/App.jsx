@@ -6,7 +6,7 @@ import BallDrive from './components/BallDrive';
 import PlannerMat from './components/PlannerMat';
 import QuadSky from './components/QuadSky';
 import Stroop from './components/Stroop';
-import { experience, links, moreWork, skills } from './data';
+import { credits, experience, links, moreWork, skills } from './data';
 import portrait from './assets/preeti.jpeg';
 
 const A = ({ href, children }) => (
@@ -44,7 +44,7 @@ export default function App() {
             <h2>LineBot and ROSBot</h2>
             <p>
               Two robots, and the free five-day course I wrote so other people can build them.
-              These are the actual parts, photographed on my table. Pick one up.
+              This is everything that goes into them. Pick a part to see what it does and where it’s wired.
             </p>
           </div>
           <Bench />
@@ -103,7 +103,7 @@ export default function App() {
               A robot that knew its operator was overloaded could slow down or ask less of them.
               It’s a research tool, not a medical one.
             </p>
-            <p className="links"><A href={links.pupil}>Experiment and pupil tracker</A></p>
+            <p className="links"><A href={links.pupil}>Experiment and pupil tracker website</A></p>
           </div>
         </section>
 
@@ -151,6 +151,15 @@ export default function App() {
         <p>In LineBot’s code, a thick black bar means the finish line.</p>
         <a className="mail" href={`mailto:${links.email}`}>{links.email}</a>
         <p className="links"><A href={links.linkedin}>LinkedIn</A> <A href={links.github}>GitHub</A> <A href={links.instagram}>Instagram</A></p>
+        <details>
+          <summary>Photo credits</summary>
+          <p>Part photos are from Wikimedia Commons, with backgrounds removed and some cropped, brightened or recoloured. The two robots are illustrations assembled from them, shared under CC BY-SA 4.0.</p>
+          <ul>
+            {credits.map((c) => (
+              <li key={c.what}><A href={c.url}>{c.what}</A> by {c.who}, <A href={c.terms}>{c.licence}</A></li>
+            ))}
+          </ul>
+        </details>
       </footer>
     </>
   );

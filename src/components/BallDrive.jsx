@@ -8,7 +8,7 @@ import rosbot from '../assets/parts/chassis-acrylic.webp';
 const W = 400, H = 300, PX_PER_M = 240, FW = 560, FH = 300, CW = 160, CH = 120;
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const signed = (v) => `${v < -0.004 ? '−' : ''}${Math.abs(v).toFixed(2)}`;
-const REST = { x: 0, y: 0, r: 30 };
+const REST = { x: 0, y: 0, r: 34 };
 
 export default function BallDrive() {
   const [ball, setBall] = useState(REST); // null: no ball in view
@@ -62,8 +62,8 @@ export default function BallDrive() {
     }
     const p = pose.current;
     p.a -= cmd.w * dt;
-    p.x = clamp(p.x + Math.cos(p.a) * cmd.v * PX_PER_M * dt, 45, FW - 45);
-    p.y = clamp(p.y + Math.sin(p.a) * cmd.v * PX_PER_M * dt, 45, FH - 45);
+    p.x = clamp(p.x + Math.cos(p.a) * cmd.v * PX_PER_M * dt, 60, FW - 60);
+    p.y = clamp(p.y + Math.sin(p.a) * cmd.v * PX_PER_M * dt, 60, FH - 60);
     robot.current.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${(p.a * 180) / Math.PI + 90})`);
   });
 
@@ -98,7 +98,7 @@ export default function BallDrive() {
           <path d={`M${W / 2} 0V${H}M0 ${H / 2}H${W}`} />
           <text x="14" y="28">forward</text>
           <text x="14" y={H - 16}>back</text>
-          {ball && camera !== 'on' && <image href={ballImg} x={bx - 30} y={by - 30} width="60" height="60" />}
+          {ball && camera !== 'on' && <image href={ballImg} x={bx - 34} y={by - 34} width="68" height="68" />}
           {ball && <circle cx={bx} cy={by} r={ball.r + 5} />}
           {!ball && <text x={W / 2} y={H / 2 - 14} textAnchor="middle">no orange ball in view</text>}
         </svg>
@@ -116,8 +116,7 @@ export default function BallDrive() {
       <div className="arena">
         <svg ref={floor} viewBox={`0 0 ${FW} ${FH}`} role="img" aria-label="ROSBot driving on the floor">
           <g ref={robot}>
-            <rect x="-24" y="-28" width="56" height="62" rx="8" fill="#141414" opacity=".16" />
-            <image href={rosbot} x="-42" y="-36" width="84" height="69" preserveAspectRatio="none" />
+            <image href={rosbot} x="-58" y="-50" width="116" height="95" preserveAspectRatio="none" />
           </g>
         </svg>
         <dl className="readout">

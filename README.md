@@ -30,6 +30,10 @@ Parts, projects, experience, skills and links are in `src/data.js`. The rest of 
 
 On Windows, if `npm test` fails with "reading 'config'", open the folder with an uppercase drive letter (`C:\...`).
 
+## Photo credits
+
+Part photos come from Wikimedia Commons. Authors and licences are listed in `credits` in `src/data.js` and shown in the site footer. The two robot images are illustrations assembled from those photos (CC BY-SA 4.0).
+
 ## Contact
 
 [LinkedIn](https://www.linkedin.com/in/preeti-dudi) · [GitHub](https://github.com/preeti-0001)

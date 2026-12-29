@@ -39,7 +39,7 @@ export default function LineFloor({ children }) {
       const ratio = Math.min(2, window.devicePixelRatio || 1);
       Object.assign(canvas.current, { width: width * ratio, height: height * ratio });
       Object.assign(s, { w: width, h: height, ratio });
-      s.bot.size = width > 820 ? 104 : 60;
+      s.bot.size = width > 820 ? 116 : 66;
       layDefault();
       paint();
     });
@@ -69,19 +69,12 @@ export default function LineFloor({ children }) {
     if (draft || !img.complete || !img.naturalWidth) return;
     const bw = bot.size, bh = (bw * img.naturalHeight) / img.naturalWidth;
     const axle = bh * 0.73;
-    for (const [dx, dy, shadow] of [[5, 7, true], [0, 0, false]]) {
-      ctx.save();
-      ctx.translate(bot.x + dx, bot.y + dy);
-      ctx.rotate(bot.a + Math.PI / 2);
-      if (shadow) {
-        ctx.fillStyle = 'rgba(20,20,20,.2)';
-        ctx.fillRect(-bw * 0.28, -axle, bw * 0.56, bh * 0.9);
-        ctx.fillRect(-bw / 2, -axle + bh * 0.48, bw, bh * 0.5);
-      } else {
-        ctx.drawImage(img, -bw / 2, -axle, bw, bh);
-      }
-      ctx.restore();
-    }
+    ctx.save();
+    ctx.imageSmoothingQuality = 'high';
+    ctx.translate(bot.x, bot.y);
+    ctx.rotate(bot.a + Math.PI / 2);
+    ctx.drawImage(img, -bw / 2, -axle, bw, bh);
+    ctx.restore();
   }
 
   useFrameLoop(wrap, (dt) => {

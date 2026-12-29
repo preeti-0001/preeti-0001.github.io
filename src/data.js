@@ -10,22 +10,38 @@ export const links = {
   course: 'https://preeti-0001.github.io/Robotics-Workshop/',
   quad: `${gh}/PID-controller`,
   planner: `${gh}/path-planning-algorithms`,
-  pupil: `${gh}/Cognitive-Load-Estimation-using-Red-Light-Pupilometry`,
+  pupil: `https://preeti-0001.github.io/Cognitive-Load-Estimation-using-Red-Light-Pupilometry/`,
 };
 
 // Pins come from the sketches in Robotics-Workshop/course/code. h and tilt place each photo on the bench.
 export const parts = [
-  { id: 'chassis-metal', name: 'Metal chassis', h: 175, tilt: -4, job: 'LineBot’s body: two yellow gearmotors and a ball caster on a red plate.', pins: { LineBot: 'Driven through the L298N' } },
-  { id: 'uno', name: 'Arduino UNO', h: 190, tilt: 3, job: 'Runs the line follower, a PD loop at a steady 200 Hz.', pins: { LineBot: '03_linebot.ino' } },
+  { id: 'chassis-metal', name: 'Metal chassis', h: 175, tilt: -4, job: 'LineBot’s body: two yellow gearmotors on a red plate, with the driver on top and line sensors at the front.', pins: { LineBot: 'Driven through the L298N' } },
+  { id: 'uno', name: 'Arduino UNO', h: 155, tilt: 3, job: 'Runs the line follower, a PD loop at a steady 200 Hz.', pins: { LineBot: '03_linebot.ino' } },
   { id: 'ir-hw201', name: 'IR line sensor', h: 150, tilt: -8, job: 'Tells black tape from floor. Three of them sit side by side at the front.', pins: { LineBot: 'Left A0, centre A1, right A2' } },
   { id: 'l298n', name: 'L298N motor driver', h: 150, tilt: 5, job: 'Turns small logic signals into motor current. PWM is capped because these are roughly 6 V motors on an 11 V pack.', pins: { LineBot: 'Left 5, 7, 8. Right 6, 9, 10', ROSBot: 'Left 25, 26, 27. Right 33, 14, 13' } },
-  { id: 'nodemcu', name: 'NodeMCU ESP8266', h: 150, tilt: -3, job: 'One in your hand, one on the robot. The first reads your hand’s tilt and radios it over; the second passes it to the UNO.', pins: { LineBot: 'D4 to UNO D12, over ESP-NOW' } },
+  { id: 'nodemcu', name: 'NodeMCU ESP8266', h: 135, tilt: -3, job: 'One in your hand, one on the robot. The first reads your hand’s tilt and radios it over; the second passes it to the UNO.', pins: { LineBot: 'D4 to UNO D12, over ESP-NOW' } },
   { id: 'mpu6050', name: 'MPU-6050 motion sensor', h: 105, tilt: 7, job: 'Senses hand tilt in LineBot’s remote. On ROSBot, its gyro tracks which way the robot is facing.', pins: { LineBot: 'Remote: SDA D2, SCL D1', ROSBot: 'SDA 21, SCL 22, sent as /yaw' } },
   { id: 'chassis-acrylic', name: 'Acrylic chassis', h: 165, tilt: 4, job: 'ROSBot’s body, with slotted encoder discs on the motor shafts for counting wheel turns.', pins: { ROSBot: 'Encoders on 34 and 35' } },
   { id: 'esp32', name: 'ESP32', h: 175, tilt: -5, job: 'Runs micro-ROS, so the robot shows up on WiFi as a normal ROS 2 node.', pins: { ROSBot: 'Listens to /cmd_vel' } },
-  { id: 'hc-sr04', name: 'HC-SR04 ultrasonic', h: 130, tilt: 2, job: 'Measures distance by echo. The robot won’t drive forward into anything closer than 15 cm.', pins: { ROSBot: 'Trig 23, echo 18 through a 1k/2k divider' } },
+  { id: 'hc-sr04', name: 'HC-SR04 ultrasonic', h: 105, tilt: 2, job: 'Measures distance by echo. The robot won’t drive forward into anything closer than 15 cm.', pins: { ROSBot: 'Trig 23, echo 18 through a 1k/2k divider' } },
   { id: 'servo-sg90', name: 'SG90 servo', h: 125, tilt: -6, job: 'Swings the ultrasonic sensor from side to side, like a small radar.', pins: { ROSBot: 'Pin 19, set by /servo_angle' } },
-  { id: 'battery-18650', name: '18650 cells', h: 150, tilt: 8, job: 'Three lithium cells in series, behind a protection board.', pins: { ROSBot: '11.1 V nominal' } },
+  { id: 'battery-18650', name: '18650 battery holder', h: 150, tilt: 8, job: 'Holds three lithium cells in series, wired through a protection board.', pins: { ROSBot: '11.1 V nominal' } },
+  { id: 'ball', name: 'Orange ball', h: 105, tilt: 0, job: 'The remote control. Orange stands out from most rooms, so simple colour matching is enough to find it.', pins: { ROSBot: 'Tracked by ball_tracker.py' } },
+];
+
+const file = (name) => `https://commons.wikimedia.org/wiki/File:${name}`;
+const by = (v) => `https://creativecommons.org/licenses/${v}/`;
+// Licences require these credits. All photos had their background removed, and some were cropped or brightened.
+export const credits = [
+  { what: 'Arduino UNO', who: 'SparkFun Electronics', licence: 'CC BY 2.0', url: file('Arduino_Uno_-_R3.jpg'), terms: by('by/2.0') },
+  { what: 'Ball', who: 'Ken Teegardin', licence: 'CC BY 2.0', url: file('Orange_Ping_Pong_Ball_Close-up_(5864197488).jpg'), terms: by('by/2.0') },
+  { what: 'ESP32', who: 'Edwiyanto', licence: 'CC BY-SA 4.0', url: file('ESP32.jpg'), terms: by('by-sa/4.0') },
+  { what: 'NodeMCU', who: 'Vowstar', licence: 'CC BY-SA 4.0', url: file('NodeMCU_DEVKIT_1.0.jpg'), terms: by('by-sa/4.0') },
+  { what: 'HC-SR04', who: 'Suyash Dwivedi', licence: 'CC BY-SA 4.0', url: file('HC_SR04_Ultrasonic_Module.jpg'), terms: by('by-sa/4.0') },
+  { what: 'SG90 servo', who: 'Suyash Dwivedi', licence: 'CC BY-SA 4.0', url: file('Tower_Pro_SG90_micro_servo_motor.jpg'), terms: by('by-sa/4.0') },
+  { what: 'MPU-6050', who: 'Nevit Dilmen', licence: 'CC BY-SA 3.0', url: file('GY-521_MPU-6050_Module_3_Axis_Gyroscope_%2B_Accelerometer_0487.jpg'), terms: by('by-sa/3.0') },
+  { what: 'L298N, line sensor and gearmotor', who: 'Luiz Augusto Souza de Mesquita', licence: 'CC0', url: file('Módulo_Driver_de_Motor_Ponte_H_L298N_(Vista_Superior).png'), terms: 'https://creativecommons.org/publicdomain/zero/1.0/' },
+  { what: 'Battery holder', who: 'Retired electrician', licence: 'CC0', url: file('Comparison_of_18650_and_21700_battery_compartments_02.jpg'), terms: 'https://creativecommons.org/publicdomain/zero/1.0/' },
 ];
 
 export const moreWork = [
